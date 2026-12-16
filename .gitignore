@@ -8,8 +8,6 @@ client/node_modules/
 api/.env
 
 # Production Builds
-build/
-client/build/
 
 # Operating System & IDE files
 .DS_Store
@@ -23,3 +21,6 @@ yarn-error.log*
 # User uploads (stored at runtime, not in git)
 client/public/upload/*
 !client/public/upload/.gitkeep
+
+# Prebuilt client is committed (Flux test build is short); never its copy of uploads
+client/build/upload/

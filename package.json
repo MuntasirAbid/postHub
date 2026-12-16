@@ -2,7 +2,8 @@
   "name": "posthub",
   "private": true,
   "scripts": {
-    "build": "npm --prefix api ci && npm --prefix client ci && CI=false npm --prefix client run build",
+    "build": "npm --prefix api ci",
+    "build:client": "npm --prefix client ci && CI=false npm --prefix client run build && rm -rf client/build/upload",
     "start": "NODE_ENV=production npm --prefix api start"
   }
 }
