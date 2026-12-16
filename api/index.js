@@ -12,6 +12,7 @@ import cookieParser from "cookie-parser";
 import storyRoutes from "./routes/stories.js";
 import path from "path";
 import { fileURLToPath } from "url";
+import { initDb } from "./initDb.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -67,6 +68,10 @@ if (process.env.NODE_ENV === "production") {
 }
 
 const PORT = process.env.PORT || 8800;
-app.listen(PORT, () => {
-  console.log(`API is running on port ${PORT}!`);
-});
+initDb()
+  .catch((err) => console.error("Database schema setup failed:", err.message))
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`API is running on port ${PORT}!`);
+    });
+  });
