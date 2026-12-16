@@ -1,5 +1,6 @@
 import axios from "axios";
 import { createContext, useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 export const AuthContext = createContext();
 
@@ -12,7 +13,7 @@ export const AuthContextProvider = ({ children }) => {
     const refreshUser = async () => {
       if (currentUser && currentUser.id) {
         try {
-          const res = await axios.get("http://localhost:8800/api/users/find/" + currentUser.id);
+          const res = await axios.get(API_URL + "/users/find/" + currentUser.id);
           setCurrentUser((prev) => ({ ...prev, ...res.data }));
         } catch (err) {
           console.log("Error refreshing user context:", err);
@@ -23,7 +24,7 @@ export const AuthContextProvider = ({ children }) => {
   }, []);
 
   const login = async (inputs) => {
-    const res = await axios.post("http://localhost:8800/api/auth/login", inputs, {
+    const res = await axios.post(API_URL + "/auth/login", inputs, {
       withCredentials: true,
     });
 
@@ -36,7 +37,7 @@ export const AuthContextProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      await axios.post("http://localhost:8800/api/auth/logout", {}, {
+      await axios.post(API_URL + "/auth/logout", {}, {
         withCredentials: true,
       });
       setCurrentUser(null);

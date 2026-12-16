@@ -1,0 +1,8 @@
+{
+  "name": "posthub",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix api ci && npm --prefix client ci && CI=false npm --prefix client run build",
+    "start": "NODE_ENV=production npm --prefix api start"
+  }
+}

@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: social
+    volumes:
+      - dbdata:/var/lib/mysql
+      # init scripts run alphabetically, only on first start of an empty volume
+      - ./docker/00-users.sql:/docker-entrypoint-initdb.d/00-users.sql:ro
+      - ./deploy.sql:/docker-entrypoint-initdb.d/01-deploy.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      MYSQLHOST: db
+      MYSQLPORT: 3306
+      MYSQLUSER: root
+      MYSQLPASSWORD: root
+      MYSQLDATABASE: social
+      CLIENT_URL: http://localhost:3000
+    ports:
+      - "8800:8800"
+    volumes:
+      - ./api:/app/api
+      - /app/api/node_modules
+      - ./client/public/upload:/app/client/public/upload
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build: ./client
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  dbdata:

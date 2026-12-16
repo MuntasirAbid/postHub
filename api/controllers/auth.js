@@ -1,6 +1,7 @@
 import { db } from "../connect.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "../jwtSecret.js";
 
 export const register = (req, res) => {
   //CHECK USER IF EXISTS
@@ -47,7 +48,7 @@ export const login = (req, res) => {
     if (!checkPassword)
       return res.status(400).json("Wrong password or username!");
 
-    const token = jwt.sign({ id: data[0].id }, "secretkey");
+    const token = jwt.sign({ id: data[0].id }, JWT_SECRET);
 
     const { password, ...others } = data[0];
 

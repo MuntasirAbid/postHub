@@ -1,6 +1,7 @@
 import { db } from "../connect.js";
 import jwt from "jsonwebtoken";
 import moment from "moment";
+import { JWT_SECRET } from "../jwtSecret.js";
 
 // GET POSTS (Feed + Profile)
 export const getPosts = (req, res) => {
@@ -9,7 +10,7 @@ export const getPosts = (req, res) => {
 
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     let q;
@@ -57,7 +58,7 @@ export const addPost = (req, res) => {
 
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q =
@@ -86,7 +87,7 @@ export const deletePost = (req, res) => {
 
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "DELETE FROM posts WHERE `id`=? AND `userId`=?";

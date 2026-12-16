@@ -68,7 +68,7 @@ const Update = ({ setOpenUpdate, user }) => {
     if (!existingPic) return "";
     return existingPic.includes("http")
       ? existingPic
-      : "http://localhost:3000/upload/" + existingPic;
+      : "/upload/" + existingPic;
   };
 
   return (

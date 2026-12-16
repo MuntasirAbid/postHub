@@ -164,15 +164,4 @@ LOCK TABLES `stories` WRITE;
 INSERT INTO `stories` VALUES (1,'https://images.unsplash.com/photo-1582398626929-4aaba43f31eb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5zdGFncmFtJTIwc3Rvcmllc3xlbnwwfHwwfHx8MA%3D%3D',2),(2,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlAP0X3wlDdUVs7NfRD2-jJIv0KB26UoiDsw&s',1),(3,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ117p1gTjPwbNxsX6m8RDo6u2FQt5tAW2_HA&s',2),(4,'https://avatars.githubusercontent.com/u/31864554?v=4',3),(6,'1783622262360Flower-4K-Phone-Wallpaper-034-300x533.jpg',6),(10,'1783693205405WhatsApp Image 2025-06-02 at 11.10.07 AM.jpeg',6),(11,'1783693295003IMG_20260607_124512876.jpg',6),(12,'test_image.jpg',1),(15,'1783710920025WhatsApp Image 2026-06-05 at 11.14.34 PM.jpeg',6),(16,'1783710963127GlamGirl.png',6),(17,'1783711002683IMG_20260607_125124677_HDR.jpg',6),(18,'1783711024097bagpacks (1).jpeg',6),(19,'1783711286309WhatsApp Image 2025-06-02 at 11.05.20 AM.jpeg',6),(21,'1783711390096GlamGirl.png',6),(22,'1783711538461WhatsApp Image 2026-06-05 at 11.14.34 PM (2).jpeg',6),(23,'1783711665414IMG_20260607_125124677_HDR.jpg',8),(24,'1783711801078pexels-mo-eid-1268975-9454915.jpg',8),(25,'1783711812143Home Decor Shop Now (14).jpeg',8),(26,'1783711824941IMG_20240831_181750.jpg',8),(27,'1783711915018WhatsApp Image 2025-06-02 at 11.07.22 AM (2).jpeg',8),(28,'1783712016780bagpacks (63).jpeg',8),(29,'1783712146647bagpacks (4).jpeg',8),(30,'1783712568128IMG_20260607_125851182_HDR.jpg',8),(32,'1783714178681download.jpg',6);
 /*!40000 ALTER TABLE `stories` ENABLE KEYS */;
 UNLOCK TABLES;
-/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
-/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
-/*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8mb4 */ ;
-/*!50003 SET character_set_results = utf8mb4 */ ;
-/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
-/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
-/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
-DELIMITER ;;
-/*!50003 CREATE*/ ;
-
 -- Dump completed on 2026-07-12 13:08:20

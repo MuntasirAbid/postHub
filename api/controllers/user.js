@@ -15,7 +15,7 @@ export const getUsers = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not authenticated!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "SELECT id, username, name, profilePic, city FROM users WHERE id != ?";
@@ -28,12 +28,13 @@ export const getUsers = (req, res) => {
 };
 
 import bcrypt from "bcryptjs";
+import { JWT_SECRET } from "../jwtSecret.js";
 
 export const updateUser = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not authenticated!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     // 1. Check if a new password was actually provided

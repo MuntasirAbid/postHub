@@ -1,5 +1,6 @@
 import { db } from "../connect.js";
 import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "../jwtSecret.js";
 
 export const getRelationships = (req,res)=>{
     const q = "SELECT followerUserId FROM relationships WHERE followedUserId = ?";
@@ -14,7 +15,7 @@ export const addRelationship = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "INSERT INTO relationships (`followerUserId`,`followedUserId`) VALUES (?)";
@@ -35,7 +36,7 @@ export const deleteRelationship = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "DELETE FROM relationships WHERE `followerUserId` = ? AND `followedUserId` = ?";
@@ -51,7 +52,7 @@ export const getFollowers = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "SELECT u.id, u.username, u.name, u.profilePic, u.city FROM users AS u JOIN relationships AS r ON u.id = r.followerUserId WHERE r.followedUserId = ?";
@@ -67,7 +68,7 @@ export const getFollowing = (req, res) => {
   const token = req.cookies.accessToken;
   if (!token) return res.status(401).json("Not logged in!");
 
-  jwt.verify(token, "secretkey", (err, userInfo) => {
+  jwt.verify(token, JWT_SECRET, (err, userInfo) => {
     if (err) return res.status(403).json("Token is not valid!");
 
     const q = "SELECT u.id, u.username, u.name, u.profilePic, u.city FROM users AS u JOIN relationships AS r ON u.id = r.followedUserId WHERE r.followerUserId = ?";
