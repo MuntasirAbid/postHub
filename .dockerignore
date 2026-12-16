@@ -1,0 +1,7 @@
+.git
+**/node_modules
+client/public/upload
+client/src
+client/build/upload
+docker
+**/.env
