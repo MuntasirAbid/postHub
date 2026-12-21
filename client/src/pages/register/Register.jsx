@@ -23,7 +23,12 @@ const Register = () => {
     try {
       await axios.post(API_URL + "/auth/register", inputs);
     } catch (err) {
-      setErr(err.response.data);
+      const data = err.response && err.response.data;
+      setErr(
+        typeof data === "string"
+          ? data
+          : "Something went wrong, please try again."
+      );
     }
   };
 
