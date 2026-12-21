@@ -1,0 +1,5 @@
+{
+    "release": {
+      "include": ["api/node_modules"]
+    }
+}
